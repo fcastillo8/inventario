@@ -1,0 +1,25 @@
+# .NET Core/Standard/5+
+bin/
+obj/
+
+# User-specific files
+*.user
+*.userosscache
+*.sln.docuser
+
+# Visual Studio files
+.vs/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+build/
+
+# SQL Server files
+*.mdf
+*.ldf
+*.ndf
+
+# OS generated files
+.DS_Store
+Thumbs.db
