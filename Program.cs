@@ -15,6 +15,7 @@ static class Program
         try
         {
             DatabaseContext.InitializeDatabase();
+            DataSeeder.Seed();
         }
         catch (Exception ex)
         {

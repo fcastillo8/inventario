@@ -36,8 +36,8 @@ namespace SistemaInventario.Data
         {
             using var connection = DatabaseContext.GetConnection();
             return connection.ExecuteScalar<int>(@"
-                INSERT INTO TiposInventario (Codigo, Nombre, Descripcion, Activo)
-                VALUES (@Codigo, @Nombre, @Descripcion, @Activo);
+                INSERT INTO TiposInventario (Codigo, Nombre, Descripcion, CuentaContable, Activo)
+                VALUES (@Codigo, @Nombre, @Descripcion, @CuentaContable, @Activo);
                 SELECT SCOPE_IDENTITY();", tipo);
         }
 
@@ -49,6 +49,7 @@ namespace SistemaInventario.Data
                     Codigo = @Codigo,
                     Nombre = @Nombre,
                     Descripcion = @Descripcion,
+                    CuentaContable = @CuentaContable,
                     Activo = @Activo
                 WHERE Id = @Id", tipo) > 0;
         }

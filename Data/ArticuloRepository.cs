@@ -9,7 +9,9 @@ namespace SistemaInventario.Data
         {
             using var connection = DatabaseContext.GetConnection();
             return connection.Query<Articulo>(@"
-                SELECT a.*, t.Nombre as TipoInventarioNombre 
+                SELECT a.*, 
+                       t.Nombre as TipoInventarioNombre,
+                       ISNULL((SELECT SUM(CantidadDisponible) FROM Existencias e WHERE e.ArticuloId = a.Id), 0) as ExistenciaTotal
                 FROM Articulos a 
                 INNER JOIN TiposInventario t ON a.TipoInventarioId = t.Id 
                 ORDER BY a.Nombre");
@@ -19,7 +21,9 @@ namespace SistemaInventario.Data
         {
             using var connection = DatabaseContext.GetConnection();
             return connection.Query<Articulo>(@"
-                SELECT a.*, t.Nombre as TipoInventarioNombre 
+                SELECT a.*, 
+                       t.Nombre as TipoInventarioNombre,
+                       ISNULL((SELECT SUM(CantidadDisponible) FROM Existencias e WHERE e.ArticuloId = a.Id), 0) as ExistenciaTotal
                 FROM Articulos a 
                 INNER JOIN TiposInventario t ON a.TipoInventarioId = t.Id 
                 WHERE a.Activo = 1 
@@ -30,7 +34,9 @@ namespace SistemaInventario.Data
         {
             using var connection = DatabaseContext.GetConnection();
             return connection.QueryFirstOrDefault<Articulo>(@"
-                SELECT a.*, t.Nombre as TipoInventarioNombre 
+                SELECT a.*, 
+                       t.Nombre as TipoInventarioNombre,
+                       ISNULL((SELECT SUM(CantidadDisponible) FROM Existencias e WHERE e.ArticuloId = a.Id), 0) as ExistenciaTotal
                 FROM Articulos a 
                 INNER JOIN TiposInventario t ON a.TipoInventarioId = t.Id 
                 WHERE a.Id = @Id", new { Id = id });
@@ -40,7 +46,9 @@ namespace SistemaInventario.Data
         {
             using var connection = DatabaseContext.GetConnection();
             var sql = @"
-                SELECT a.*, t.Nombre as TipoInventarioNombre 
+                SELECT a.*, 
+                       t.Nombre as TipoInventarioNombre,
+                       ISNULL((SELECT SUM(CantidadDisponible) FROM Existencias e WHERE e.ArticuloId = a.Id), 0) as ExistenciaTotal
                 FROM Articulos a 
                 INNER JOIN TiposInventario t ON a.TipoInventarioId = t.Id 
                 WHERE a.Activo = 1";
@@ -71,8 +79,8 @@ namespace SistemaInventario.Data
         {
             using var connection = DatabaseContext.GetConnection();
             return connection.ExecuteScalar<int>(@"
-                INSERT INTO Articulos (Codigo, Nombre, Descripcion, TipoInventarioId, PrecioUnitario, PuntoReorden, Activo, FechaCreacion)
-                VALUES (@Codigo, @Nombre, @Descripcion, @TipoInventarioId, @PrecioUnitario, @PuntoReorden, @Activo, @FechaCreacion);
+                INSERT INTO Articulos (Codigo, Nombre, Descripcion, TipoInventarioId, PrecioUnitario, CostoUnitario, PuntoReorden, Activo, FechaCreacion)
+                VALUES (@Codigo, @Nombre, @Descripcion, @TipoInventarioId, @PrecioUnitario, @CostoUnitario, @PuntoReorden, @Activo, @FechaCreacion);
                 SELECT SCOPE_IDENTITY();", articulo);
         }
 
@@ -86,6 +94,7 @@ namespace SistemaInventario.Data
                     Descripcion = @Descripcion,
                     TipoInventarioId = @TipoInventarioId,
                     PrecioUnitario = @PrecioUnitario,
+                    CostoUnitario = @CostoUnitario,
                     PuntoReorden = @PuntoReorden,
                     Activo = @Activo
                 WHERE Id = @Id", articulo) > 0;

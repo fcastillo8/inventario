@@ -29,6 +29,8 @@ namespace SistemaInventario.Forms
             this.txtDescripcion = new TextBox();
             this.lblTipo = new Label();
             this.cboTipo = new ComboBox();
+            this.lblCosto = new Label();
+            this.numCosto = new NumericUpDown();
             this.lblPrecio = new Label();
             this.numPrecio = new NumericUpDown();
             this.lblPuntoReorden = new Label();
@@ -39,6 +41,7 @@ namespace SistemaInventario.Forms
             this.btnEliminar = new Button();
             this.btnCancelar = new Button();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDatos)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numCosto)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numPrecio)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numPuntoReorden)).BeginInit();
             this.pnlFormulario.SuspendLayout();
@@ -55,7 +58,7 @@ namespace SistemaInventario.Forms
             this.dgvDatos.ReadOnly = true;
             this.dgvDatos.RowHeadersVisible = false;
             this.dgvDatos.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            this.dgvDatos.Size = new Size(550, 450);
+            this.dgvDatos.Size = new Size(550, 500);
             this.dgvDatos.CellClick += DgvDatos_CellClick;
 
             // pnlFormulario
@@ -70,6 +73,8 @@ namespace SistemaInventario.Forms
             this.pnlFormulario.Controls.Add(this.txtDescripcion);
             this.pnlFormulario.Controls.Add(this.lblTipo);
             this.pnlFormulario.Controls.Add(this.cboTipo);
+            this.pnlFormulario.Controls.Add(this.lblCosto);
+            this.pnlFormulario.Controls.Add(this.numCosto);
             this.pnlFormulario.Controls.Add(this.lblPrecio);
             this.pnlFormulario.Controls.Add(this.numPrecio);
             this.pnlFormulario.Controls.Add(this.lblPuntoReorden);
@@ -80,7 +85,7 @@ namespace SistemaInventario.Forms
             this.pnlFormulario.Controls.Add(this.btnEliminar);
             this.pnlFormulario.Controls.Add(this.btnCancelar);
             this.pnlFormulario.Location = new Point(580, 12);
-            this.pnlFormulario.Size = new Size(320, 450);
+            this.pnlFormulario.Size = new Size(320, 500);
 
             // lblTitulo
             this.lblTitulo.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
@@ -127,29 +132,40 @@ namespace SistemaInventario.Forms
             this.cboTipo.Location = new Point(20, 228);
             this.cboTipo.Size = new Size(280, 25);
 
+            // lblCosto
+            this.lblCosto.Location = new Point(20, 260);
+            this.lblCosto.Size = new Size(100, 18);
+            this.lblCosto.Text = "Costo Unitario:";
+
+            // numCosto
+            this.numCosto.DecimalPlaces = 2;
+            this.numCosto.Maximum = 999999;
+            this.numCosto.Location = new Point(20, 278);
+            this.numCosto.Size = new Size(130, 25);
+
             // lblPrecio
-            this.lblPrecio.Location = new Point(20, 260);
+            this.lblPrecio.Location = new Point(160, 260);
             this.lblPrecio.Size = new Size(100, 18);
             this.lblPrecio.Text = "Precio Unitario:";
 
             // numPrecio
             this.numPrecio.DecimalPlaces = 2;
             this.numPrecio.Maximum = 999999;
-            this.numPrecio.Location = new Point(20, 278);
+            this.numPrecio.Location = new Point(160, 278);
             this.numPrecio.Size = new Size(130, 25);
 
             // lblPuntoReorden
-            this.lblPuntoReorden.Location = new Point(160, 260);
+            this.lblPuntoReorden.Location = new Point(20, 310);
             this.lblPuntoReorden.Size = new Size(100, 18);
             this.lblPuntoReorden.Text = "Pto. Reorden:";
 
             // numPuntoReorden
             this.numPuntoReorden.Maximum = 99999;
-            this.numPuntoReorden.Location = new Point(160, 278);
+            this.numPuntoReorden.Location = new Point(20, 328);
             this.numPuntoReorden.Size = new Size(140, 25);
 
             // chkActivo
-            this.chkActivo.Location = new Point(20, 315);
+            this.chkActivo.Location = new Point(20, 365);
             this.chkActivo.Size = new Size(100, 25);
             this.chkActivo.Text = "Activo";
             this.chkActivo.Checked = true;
@@ -158,7 +174,7 @@ namespace SistemaInventario.Forms
             this.btnNuevo.BackColor = Color.FromArgb(34, 197, 94);
             this.btnNuevo.FlatStyle = FlatStyle.Flat;
             this.btnNuevo.ForeColor = Color.White;
-            this.btnNuevo.Location = new Point(20, 355);
+            this.btnNuevo.Location = new Point(20, 405);
             this.btnNuevo.Size = new Size(135, 35);
             this.btnNuevo.Text = "➕ Nuevo";
             this.btnNuevo.Click += BtnNuevo_Click;
@@ -167,7 +183,7 @@ namespace SistemaInventario.Forms
             this.btnGuardar.BackColor = Color.FromArgb(37, 99, 235);
             this.btnGuardar.FlatStyle = FlatStyle.Flat;
             this.btnGuardar.ForeColor = Color.White;
-            this.btnGuardar.Location = new Point(165, 355);
+            this.btnGuardar.Location = new Point(165, 405);
             this.btnGuardar.Size = new Size(135, 35);
             this.btnGuardar.Text = "💾 Guardar";
             this.btnGuardar.Click += BtnGuardar_Click;
@@ -176,7 +192,7 @@ namespace SistemaInventario.Forms
             this.btnEliminar.BackColor = Color.FromArgb(239, 68, 68);
             this.btnEliminar.FlatStyle = FlatStyle.Flat;
             this.btnEliminar.ForeColor = Color.White;
-            this.btnEliminar.Location = new Point(20, 400);
+            this.btnEliminar.Location = new Point(20, 450);
             this.btnEliminar.Size = new Size(135, 35);
             this.btnEliminar.Text = "🗑️ Eliminar";
             this.btnEliminar.Click += BtnEliminar_Click;
@@ -185,14 +201,14 @@ namespace SistemaInventario.Forms
             this.btnCancelar.BackColor = Color.FromArgb(107, 114, 128);
             this.btnCancelar.FlatStyle = FlatStyle.Flat;
             this.btnCancelar.ForeColor = Color.White;
-            this.btnCancelar.Location = new Point(165, 400);
+            this.btnCancelar.Location = new Point(165, 450);
             this.btnCancelar.Size = new Size(135, 35);
             this.btnCancelar.Text = "❌ Cancelar";
             this.btnCancelar.Click += BtnCancelar_Click;
 
             // FrmArticulos
             this.BackColor = Color.FromArgb(241, 245, 249);
-            this.ClientSize = new Size(920, 480);
+            this.ClientSize = new Size(920, 530);
             this.Controls.Add(this.dgvDatos);
             this.Controls.Add(this.pnlFormulario);
             this.FormBorderStyle = FormBorderStyle.FixedSingle;
@@ -201,6 +217,7 @@ namespace SistemaInventario.Forms
             this.Text = "Gestión de Artículos";
             this.StartPosition = FormStartPosition.CenterParent;
             ((System.ComponentModel.ISupportInitialize)(this.dgvDatos)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numCosto)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numPrecio)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numPuntoReorden)).EndInit();
             this.pnlFormulario.ResumeLayout(false);
@@ -235,6 +252,7 @@ namespace SistemaInventario.Forms
             txtDescripcion.Clear();
             if (cboTipo.Items.Count > 0) cboTipo.SelectedIndex = 0;
             numPrecio.Value = 0;
+            numCosto.Value = 0;
             numPuntoReorden.Value = 0;
             chkActivo.Checked = true;
             txtCodigo.Focus();
@@ -250,6 +268,7 @@ namespace SistemaInventario.Forms
                 txtDescripcion.Text = _seleccionado.Descripcion;
                 cboTipo.SelectedValue = _seleccionado.TipoInventarioId;
                 numPrecio.Value = _seleccionado.PrecioUnitario;
+                numCosto.Value = _seleccionado.CostoUnitario;
                 numPuntoReorden.Value = _seleccionado.PuntoReorden;
                 chkActivo.Checked = _seleccionado.Activo;
             }
@@ -285,6 +304,7 @@ namespace SistemaInventario.Forms
                 articulo.Descripcion = txtDescripcion.Text.Trim();
                 articulo.TipoInventarioId = (int)cboTipo.SelectedValue!;
                 articulo.PrecioUnitario = numPrecio.Value;
+                articulo.CostoUnitario = numCosto.Value;
                 articulo.PuntoReorden = (int)numPuntoReorden.Value;
                 articulo.Activo = chkActivo.Checked;
 
@@ -340,6 +360,8 @@ namespace SistemaInventario.Forms
         private ComboBox cboTipo;
         private Label lblPrecio;
         private NumericUpDown numPrecio;
+        private Label lblCosto;
+        private NumericUpDown numCosto;
         private Label lblPuntoReorden;
         private NumericUpDown numPuntoReorden;
         private CheckBox chkActivo;

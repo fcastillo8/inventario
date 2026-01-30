@@ -6,6 +6,7 @@ namespace SistemaInventario.Models
         public string Codigo { get; set; } = string.Empty;
         public string Nombre { get; set; } = string.Empty;
         public string Descripcion { get; set; } = string.Empty;
+        public string CuentaContable { get; set; } = string.Empty;
         public bool Activo { get; set; } = true;
     }
 }

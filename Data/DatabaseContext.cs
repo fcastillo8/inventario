@@ -67,8 +67,21 @@ namespace SistemaInventario.Data
                             Codigo NVARCHAR(20) NOT NULL UNIQUE,
                             Nombre NVARCHAR(100) NOT NULL,
                             Descripcion NVARCHAR(500),
+                            CuentaContable NVARCHAR(50),
                             Activo BIT NOT NULL DEFAULT 1
                         )
+                    END
+
+                    -- Actualización Tabla TiposInventario (Si ya existe pero no tiene CuentaContable)
+                    IF EXISTS(SELECT * FROM sys.columns WHERE Name = N'CuentaContable' AND Object_ID = Object_ID(N'TiposInventario'))
+                    BEGIN
+                        -- Columna existe
+                        PRINT 'Columna CuentaContable ya existe en TiposInventario'
+                    END
+                    ELSE
+                    BEGIN
+                        -- Columna no existe, agregarla
+                        ALTER TABLE TiposInventario ADD CuentaContable NVARCHAR(50) NULL
                     END
 
                     -- Tabla Articulos
@@ -81,11 +94,24 @@ namespace SistemaInventario.Data
                             Descripcion NVARCHAR(500),
                             TipoInventarioId INT NOT NULL,
                             PrecioUnitario DECIMAL(18,2) NOT NULL DEFAULT 0,
+                            CostoUnitario DECIMAL(18,2) NOT NULL DEFAULT 0,
                             PuntoReorden INT NOT NULL DEFAULT 0,
                             Activo BIT NOT NULL DEFAULT 1,
                             FechaCreacion DATETIME NOT NULL DEFAULT GETDATE(),
                             FOREIGN KEY (TipoInventarioId) REFERENCES TiposInventario(Id)
                         )
+                    END
+
+                    -- Actualización Tabla Articulos (Si ya existe pero no tiene CostoUnitario)
+                    IF EXISTS(SELECT * FROM sys.columns WHERE Name = N'CostoUnitario' AND Object_ID = Object_ID(N'Articulos'))
+                    BEGIN
+                        -- Columna existe
+                        PRINT 'Columna CostoUnitario ya existe en Articulos'
+                    END
+                    ELSE
+                    BEGIN
+                        -- Columna no existe, agregarla
+                        ALTER TABLE Articulos ADD CostoUnitario DECIMAL(18,2) NOT NULL DEFAULT 0
                     END
 
                     -- Tabla Almacenes
@@ -125,6 +151,7 @@ namespace SistemaInventario.Data
                             AlmacenId INT NOT NULL,
                             TipoTransaccion NVARCHAR(20) NOT NULL,
                             Cantidad INT NOT NULL,
+                            CostoUnitario DECIMAL(18,2) NOT NULL DEFAULT 0,
                             Fecha DATETIME NOT NULL DEFAULT GETDATE(),
                             Observaciones NVARCHAR(500),
                             UsuarioId INT NOT NULL,
@@ -132,6 +159,18 @@ namespace SistemaInventario.Data
                             FOREIGN KEY (AlmacenId) REFERENCES Almacenes(Id),
                             FOREIGN KEY (UsuarioId) REFERENCES Usuarios(Id)
                         )
+                    END
+
+                    -- Actualización Tabla Transacciones (Si ya existe pero no tiene CostoUnitario)
+                    IF EXISTS(SELECT * FROM sys.columns WHERE Name = N'CostoUnitario' AND Object_ID = Object_ID(N'Transacciones'))
+                    BEGIN
+                        -- Columna existe
+                        PRINT 'Columna CostoUnitario ya existe en Transacciones'
+                    END
+                    ELSE
+                    BEGIN
+                        -- Columna no existe, agregarla
+                        ALTER TABLE Transacciones ADD CostoUnitario DECIMAL(18,2) NOT NULL DEFAULT 0
                     END
 
                     -- Insertar usuario admin por defecto si no existe

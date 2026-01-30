@@ -29,12 +29,15 @@ namespace SistemaInventario.Forms
             this.cboTipo = new ComboBox();
             this.lblCantidad = new Label();
             this.numCantidad = new NumericUpDown();
+            this.lblCosto = new Label();
+            this.numCosto = new NumericUpDown();
             this.lblObservaciones = new Label();
             this.txtObservaciones = new TextBox();
             this.btnRegistrar = new Button();
             this.btnLimpiar = new Button();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDatos)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numCantidad)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numCosto)).BeginInit();
             this.pnlFormulario.SuspendLayout();
             this.SuspendLayout();
 
@@ -62,12 +65,14 @@ namespace SistemaInventario.Forms
             this.pnlFormulario.Controls.Add(this.cboTipo);
             this.pnlFormulario.Controls.Add(this.lblCantidad);
             this.pnlFormulario.Controls.Add(this.numCantidad);
+            this.pnlFormulario.Controls.Add(this.lblCosto);
+            this.pnlFormulario.Controls.Add(this.numCosto);
             this.pnlFormulario.Controls.Add(this.lblObservaciones);
             this.pnlFormulario.Controls.Add(this.txtObservaciones);
             this.pnlFormulario.Controls.Add(this.btnRegistrar);
             this.pnlFormulario.Controls.Add(this.btnLimpiar);
             this.pnlFormulario.Location = new Point(610, 12);
-            this.pnlFormulario.Size = new Size(320, 450);
+            this.pnlFormulario.Size = new Size(320, 500);
 
             // lblTitulo
             this.lblTitulo.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
@@ -120,13 +125,24 @@ namespace SistemaInventario.Forms
             this.numCantidad.Value = 1;
             this.numCantidad.Size = new Size(280, 25);
 
+            // lblCosto
+            this.lblCosto.Location = new Point(20, 275);
+            this.lblCosto.Size = new Size(100, 20);
+            this.lblCosto.Text = "Costo Unitario:";
+
+            // numCosto
+            this.numCosto.DecimalPlaces = 2;
+            this.numCosto.Maximum = 999999;
+            this.numCosto.Location = new Point(20, 295);
+            this.numCosto.Size = new Size(280, 25);
+
             // lblObservaciones
-            this.lblObservaciones.Location = new Point(20, 275);
+            this.lblObservaciones.Location = new Point(20, 330);
             this.lblObservaciones.Size = new Size(100, 20);
             this.lblObservaciones.Text = "Observaciones:";
 
             // txtObservaciones
-            this.txtObservaciones.Location = new Point(20, 295);
+            this.txtObservaciones.Location = new Point(20, 350);
             this.txtObservaciones.Multiline = true;
             this.txtObservaciones.Size = new Size(280, 60);
 
@@ -135,7 +151,7 @@ namespace SistemaInventario.Forms
             this.btnRegistrar.FlatStyle = FlatStyle.Flat;
             this.btnRegistrar.ForeColor = Color.White;
             this.btnRegistrar.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            this.btnRegistrar.Location = new Point(20, 380);
+            this.btnRegistrar.Location = new Point(20, 420);
             this.btnRegistrar.Size = new Size(135, 45);
             this.btnRegistrar.Text = "✅ Registrar";
             this.btnRegistrar.Click += BtnRegistrar_Click;
@@ -145,14 +161,14 @@ namespace SistemaInventario.Forms
             this.btnLimpiar.FlatStyle = FlatStyle.Flat;
             this.btnLimpiar.ForeColor = Color.White;
             this.btnLimpiar.Font = new Font("Segoe UI", 10F);
-            this.btnLimpiar.Location = new Point(165, 380);
+            this.btnLimpiar.Location = new Point(165, 420);
             this.btnLimpiar.Size = new Size(135, 45);
             this.btnLimpiar.Text = "🔄 Limpiar";
             this.btnLimpiar.Click += BtnLimpiar_Click;
 
             // FrmTransacciones
             this.BackColor = Color.FromArgb(241, 245, 249);
-            this.ClientSize = new Size(950, 480);
+            this.ClientSize = new Size(950, 530);
             this.Controls.Add(this.dgvDatos);
             this.Controls.Add(this.pnlFormulario);
             this.FormBorderStyle = FormBorderStyle.FixedSingle;
@@ -162,6 +178,7 @@ namespace SistemaInventario.Forms
             this.StartPosition = FormStartPosition.CenterParent;
             ((System.ComponentModel.ISupportInitialize)(this.dgvDatos)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numCantidad)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numCosto)).EndInit();
             this.pnlFormulario.ResumeLayout(false);
             this.ResumeLayout(false);
         }
@@ -171,6 +188,7 @@ namespace SistemaInventario.Forms
             cboArticulo.DataSource = _articuloRepository.ObtenerActivos().ToList();
             cboArticulo.DisplayMember = "Nombre";
             cboArticulo.ValueMember = "Id";
+            cboArticulo.SelectedIndexChanged += CboArticulo_SelectedIndexChanged;
 
             cboAlmacen.DataSource = _almacenRepository.ObtenerActivos().ToList();
             cboAlmacen.DisplayMember = "Nombre";
@@ -215,8 +233,22 @@ namespace SistemaInventario.Forms
             if (cboArticulo.Items.Count > 0) cboArticulo.SelectedIndex = 0;
             if (cboAlmacen.Items.Count > 0) cboAlmacen.SelectedIndex = 0;
             cboTipo.SelectedIndex = 0;
+            cboTipo.SelectedIndex = 0;
             numCantidad.Value = 1;
+            numCosto.Value = 0;
             txtObservaciones.Clear();
+        }
+
+        private void CboArticulo_SelectedIndexChanged(object? sender, EventArgs e)
+        {
+            if (cboArticulo.SelectedValue is int articuloId)
+            {
+                var articulo = _articuloRepository.ObtenerPorId(articuloId);
+                if (articulo != null)
+                {
+                    numCosto.Value = articulo.CostoUnitario;
+                }
+            }
         }
 
         private void BtnRegistrar_Click(object? sender, EventArgs e)
@@ -235,6 +267,7 @@ namespace SistemaInventario.Forms
                     AlmacenId = (int)cboAlmacen.SelectedValue!,
                     TipoTransaccion = cboTipo.SelectedItem?.ToString() ?? "Entrada",
                     Cantidad = (int)numCantidad.Value,
+                    CostoUnitario = numCosto.Value,
                     Fecha = DateTime.Now,
                     Observaciones = txtObservaciones.Text.Trim(),
                     UsuarioId = FrmLogin.UsuarioActual?.Id ?? 1
@@ -264,6 +297,8 @@ namespace SistemaInventario.Forms
         private ComboBox cboTipo;
         private Label lblCantidad;
         private NumericUpDown numCantidad;
+        private Label lblCosto;
+        private NumericUpDown numCosto;
         private Label lblObservaciones;
         private TextBox txtObservaciones;
         private Button btnRegistrar;

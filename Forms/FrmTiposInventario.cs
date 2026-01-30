@@ -23,6 +23,8 @@ namespace SistemaInventario.Forms
             this.txtCodigo = new TextBox();
             this.lblNombre = new Label();
             this.txtNombre = new TextBox();
+            this.lblCuenta = new Label();
+            this.txtCuenta = new TextBox();
             this.lblDescripcion = new Label();
             this.txtDescripcion = new TextBox();
             this.chkActivo = new CheckBox();
@@ -45,7 +47,8 @@ namespace SistemaInventario.Forms
             this.dgvDatos.ReadOnly = true;
             this.dgvDatos.RowHeadersVisible = false;
             this.dgvDatos.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            this.dgvDatos.Size = new Size(500, 400);
+            this.dgvDatos.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            this.dgvDatos.Size = new Size(500, 450);
             this.dgvDatos.CellClick += DgvDatos_CellClick;
 
             // pnlFormulario
@@ -56,6 +59,8 @@ namespace SistemaInventario.Forms
             this.pnlFormulario.Controls.Add(this.txtCodigo);
             this.pnlFormulario.Controls.Add(this.lblNombre);
             this.pnlFormulario.Controls.Add(this.txtNombre);
+            this.pnlFormulario.Controls.Add(this.lblCuenta);
+            this.pnlFormulario.Controls.Add(this.txtCuenta);
             this.pnlFormulario.Controls.Add(this.lblDescripcion);
             this.pnlFormulario.Controls.Add(this.txtDescripcion);
             this.pnlFormulario.Controls.Add(this.chkActivo);
@@ -64,7 +69,8 @@ namespace SistemaInventario.Forms
             this.pnlFormulario.Controls.Add(this.btnEliminar);
             this.pnlFormulario.Controls.Add(this.btnCancelar);
             this.pnlFormulario.Location = new Point(530, 12);
-            this.pnlFormulario.Size = new Size(300, 400);
+            this.pnlFormulario.Location = new Point(530, 12);
+            this.pnlFormulario.Size = new Size(300, 450);
 
             // lblTitulo
             this.lblTitulo.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
@@ -91,18 +97,27 @@ namespace SistemaInventario.Forms
             this.txtNombre.Location = new Point(20, 130);
             this.txtNombre.Size = new Size(260, 25);
 
+            // lblCuenta
+            this.lblCuenta.Location = new Point(20, 165);
+            this.lblCuenta.Size = new Size(100, 20);
+            this.lblCuenta.Text = "Cuenta Contable:";
+
+            // txtCuenta
+            this.txtCuenta.Location = new Point(20, 185);
+            this.txtCuenta.Size = new Size(260, 25);
+
             // lblDescripcion
-            this.lblDescripcion.Location = new Point(20, 165);
+            this.lblDescripcion.Location = new Point(20, 220);
             this.lblDescripcion.Size = new Size(100, 20);
             this.lblDescripcion.Text = "Descripción:";
 
             // txtDescripcion
-            this.txtDescripcion.Location = new Point(20, 185);
+            this.txtDescripcion.Location = new Point(20, 240);
             this.txtDescripcion.Size = new Size(260, 60);
             this.txtDescripcion.Multiline = true;
 
             // chkActivo
-            this.chkActivo.Location = new Point(20, 255);
+            this.chkActivo.Location = new Point(20, 310);
             this.chkActivo.Size = new Size(100, 25);
             this.chkActivo.Text = "Activo";
             this.chkActivo.Checked = true;
@@ -111,7 +126,7 @@ namespace SistemaInventario.Forms
             this.btnNuevo.BackColor = Color.FromArgb(34, 197, 94);
             this.btnNuevo.FlatStyle = FlatStyle.Flat;
             this.btnNuevo.ForeColor = Color.White;
-            this.btnNuevo.Location = new Point(20, 295);
+            this.btnNuevo.Location = new Point(20, 350);
             this.btnNuevo.Size = new Size(125, 35);
             this.btnNuevo.Text = "➕ Nuevo";
             this.btnNuevo.Click += BtnNuevo_Click;
@@ -120,7 +135,7 @@ namespace SistemaInventario.Forms
             this.btnGuardar.BackColor = Color.FromArgb(37, 99, 235);
             this.btnGuardar.FlatStyle = FlatStyle.Flat;
             this.btnGuardar.ForeColor = Color.White;
-            this.btnGuardar.Location = new Point(155, 295);
+            this.btnGuardar.Location = new Point(155, 350);
             this.btnGuardar.Size = new Size(125, 35);
             this.btnGuardar.Text = "💾 Guardar";
             this.btnGuardar.Click += BtnGuardar_Click;
@@ -129,7 +144,7 @@ namespace SistemaInventario.Forms
             this.btnEliminar.BackColor = Color.FromArgb(239, 68, 68);
             this.btnEliminar.FlatStyle = FlatStyle.Flat;
             this.btnEliminar.ForeColor = Color.White;
-            this.btnEliminar.Location = new Point(20, 340);
+            this.btnEliminar.Location = new Point(20, 395);
             this.btnEliminar.Size = new Size(125, 35);
             this.btnEliminar.Text = "🗑️ Eliminar";
             this.btnEliminar.Click += BtnEliminar_Click;
@@ -138,14 +153,14 @@ namespace SistemaInventario.Forms
             this.btnCancelar.BackColor = Color.FromArgb(107, 114, 128);
             this.btnCancelar.FlatStyle = FlatStyle.Flat;
             this.btnCancelar.ForeColor = Color.White;
-            this.btnCancelar.Location = new Point(155, 340);
+            this.btnCancelar.Location = new Point(155, 395);
             this.btnCancelar.Size = new Size(125, 35);
             this.btnCancelar.Text = "❌ Cancelar";
             this.btnCancelar.Click += BtnCancelar_Click;
 
             // FrmTiposInventario
             this.BackColor = Color.FromArgb(241, 245, 249);
-            this.ClientSize = new Size(850, 430);
+            this.ClientSize = new Size(850, 480);
             this.Controls.Add(this.dgvDatos);
             this.Controls.Add(this.pnlFormulario);
             this.FormBorderStyle = FormBorderStyle.FixedSingle;
@@ -168,6 +183,7 @@ namespace SistemaInventario.Forms
             _seleccionado = null;
             txtCodigo.Clear();
             txtNombre.Clear();
+            txtCuenta.Clear();
             txtDescripcion.Clear();
             chkActivo.Checked = true;
             txtCodigo.Focus();
@@ -180,6 +196,7 @@ namespace SistemaInventario.Forms
                 _seleccionado = (TipoInventario)dgvDatos.Rows[e.RowIndex].DataBoundItem;
                 txtCodigo.Text = _seleccionado.Codigo;
                 txtNombre.Text = _seleccionado.Nombre;
+                txtCuenta.Text = _seleccionado.CuentaContable;
                 txtDescripcion.Text = _seleccionado.Descripcion;
                 chkActivo.Checked = _seleccionado.Activo;
             }
@@ -206,6 +223,7 @@ namespace SistemaInventario.Forms
                 var tipo = _seleccionado ?? new TipoInventario();
                 tipo.Codigo = txtCodigo.Text.Trim();
                 tipo.Nombre = txtNombre.Text.Trim();
+                tipo.CuentaContable = txtCuenta.Text.Trim();
                 tipo.Descripcion = txtDescripcion.Text.Trim();
                 tipo.Activo = chkActivo.Checked;
 
@@ -250,6 +268,8 @@ namespace SistemaInventario.Forms
         private TextBox txtCodigo;
         private Label lblNombre;
         private TextBox txtNombre;
+        private Label lblCuenta;
+        private TextBox txtCuenta;
         private Label lblDescripcion;
         private TextBox txtDescripcion;
         private CheckBox chkActivo;

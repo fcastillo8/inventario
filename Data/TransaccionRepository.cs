@@ -12,7 +12,8 @@ namespace SistemaInventario.Data
             using var connection = DatabaseContext.GetConnection();
             return connection.Query<Transaccion>(@"
                 SELECT t.*, a.Codigo as ArticuloCodigo, a.Nombre as ArticuloNombre, 
-                       al.Nombre as AlmacenNombre, u.NombreUsuario as UsuarioNombre
+                       al.Nombre as AlmacenNombre, u.NombreUsuario as UsuarioNombre,
+                       (t.Cantidad * t.CostoUnitario) as CostoTotal
                 FROM Transacciones t
                 INNER JOIN Articulos a ON t.ArticuloId = a.Id
                 INNER JOIN Almacenes al ON t.AlmacenId = al.Id
@@ -25,7 +26,8 @@ namespace SistemaInventario.Data
             using var connection = DatabaseContext.GetConnection();
             var sql = @"
                 SELECT t.*, a.Codigo as ArticuloCodigo, a.Nombre as ArticuloNombre, 
-                       al.Nombre as AlmacenNombre, u.NombreUsuario as UsuarioNombre
+                       al.Nombre as AlmacenNombre, u.NombreUsuario as UsuarioNombre,
+                       (t.Cantidad * t.CostoUnitario) as CostoTotal
                 FROM Transacciones t
                 INNER JOIN Articulos a ON t.ArticuloId = a.Id
                 INNER JOIN Almacenes al ON t.AlmacenId = al.Id
@@ -60,8 +62,8 @@ namespace SistemaInventario.Data
             
             // Insertar la transacción
             var id = connection.ExecuteScalar<int>(@"
-                INSERT INTO Transacciones (ArticuloId, AlmacenId, TipoTransaccion, Cantidad, Fecha, Observaciones, UsuarioId)
-                VALUES (@ArticuloId, @AlmacenId, @TipoTransaccion, @Cantidad, @Fecha, @Observaciones, @UsuarioId);
+                INSERT INTO Transacciones (ArticuloId, AlmacenId, TipoTransaccion, Cantidad, CostoUnitario, Fecha, Observaciones, UsuarioId)
+                VALUES (@ArticuloId, @AlmacenId, @TipoTransaccion, @Cantidad, @CostoUnitario, @Fecha, @Observaciones, @UsuarioId);
                 SELECT SCOPE_IDENTITY();", transaccion);
 
             // Actualizar existencias según el tipo de transacción
